@@ -19,11 +19,14 @@ class D1Chart:
         raise ValueError(f"Planet {planet!r} not placed in chart")
 
 
-def build_chart(lagna_rashi: int, planet_houses: dict[str, int]) -> D1Chart:
-    houses = [
-        House(number=n, rashi=((lagna_rashi - 1 + n - 1) % 12) + 1, planets=[])
-        for n in range(1, 13)
-    ]
+def build_chart(planet_houses: dict[str, int]) -> D1Chart:
+    """
+    Kalapurusha-fixed houses: House 1 is always Aries (rashi 1), House 2 is
+    always Taurus (rashi 2), ... House 12 is always Pisces (rashi 12),
+    regardless of the actual ascendant. "As" (the Ascendant) is placed like
+    any other point, via planet_houses.
+    """
+    houses = [House(number=n, rashi=n, planets=[]) for n in range(1, 13)]
     for planet, house_number in planet_houses.items():
         houses[house_number - 1].planets.append(planet)
     return D1Chart(houses=houses)

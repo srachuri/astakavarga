@@ -7,7 +7,6 @@ OUTPUT_PATH = "astakavarga_report.html"
 
 def main():
     chart = build_chart(
-        lagna_rashi=1,
         planet_houses={
             "Su": 3,
             "Mo": 10,

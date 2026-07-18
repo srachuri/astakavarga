@@ -20,7 +20,6 @@ def print_prastharaka(planet, matrix):
 
 def main():
     chart = build_chart(
-        lagna_rashi=1,
         planet_houses={
             "Su": 10,
             "Mo": 2,

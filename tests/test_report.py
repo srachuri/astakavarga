@@ -5,7 +5,6 @@ from astakavarga.report import generate_html
 
 def _sample_result():
     chart = build_chart(
-        lagna_rashi=1,
         planet_houses={"Su": 10, "Mo": 2, "Ma": 5, "Me": 11, "Ju": 4, "Ve": 12, "Sa": 7, "As": 1},
     )
     return compute_all_bhinnashtakavarga(chart)

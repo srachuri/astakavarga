@@ -3,9 +3,9 @@ from astakavarga.engine import compute_all_bhinnashtakavarga
 
 
 def test_full_chart_produces_bav_for_all_eight_points_with_real_tables():
-    # A complete D1 chart: lagna in Aries (1), each planet placed in a rashi.
+    # A complete D1 chart: Kalapurusha-fixed houses (House N == rashi N),
+    # each of the 8 points placed in a house.
     chart = build_chart(
-        lagna_rashi=1,
         planet_houses={
             "Su": 10,  # rashi 10 (Capricorn) — Sun exalted, arbitrary demo placement
             "Mo": 2,

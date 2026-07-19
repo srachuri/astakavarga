@@ -1,6 +1,5 @@
-from astakavarga.models import PLANETS
+from astakavarga.models import PLANETS, RASHI_NAMES
 from astakavarga.form import generate_form_html
-from astakavarga.report import RASHI_NAMES
 
 
 def test_form_has_all_twelve_house_blocks():

@@ -1,22 +1,6 @@
-from astakavarga.models import PLANETS
-from astakavarga.report import RASHI_NAMES
+from astakavarga.chart_diagram import HOUSE_POSITION_CSS
+from astakavarga.models import PLANETS, RASHI_NAMES
 from astakavarga.theme import THEME_BASE, VIEWPORT_META
-
-# South Indian Rasi-chart layout: houses are fixed to rashi (House N ==
-# rashi N, per Kalapurusha), and a real chart draws them in this exact
-# diamond arrangement — Pisces at top-left, proceeding clockwise, with the
-# four center cells merged. Row/col are 1-indexed CSS grid lines.
-HOUSE_GRID_POS = {
-    12: (1, 1), 1: (1, 2), 2: (1, 3), 3: (1, 4),
-    11: (2, 1), 4: (2, 4),
-    10: (3, 1), 5: (3, 4),
-    9: (4, 1), 8: (4, 2), 7: (4, 3), 6: (4, 4),
-}
-
-_HOUSE_POSITION_RULES = "\n".join(
-    f".h-{house} {{ grid-column: {col}; grid-row: {row}; }}"
-    for house, (row, col) in HOUSE_GRID_POS.items()
-)
 
 CSS = f"""
 {THEME_BASE}
@@ -37,7 +21,7 @@ CSS = f"""
   padding: 0.5rem 0.55rem 0.6rem;
   min-width: 0;
 }}
-{_HOUSE_POSITION_RULES}
+{HOUSE_POSITION_CSS}
 .center-panel {{
   grid-column: 2 / 4;
   grid-row: 2 / 4;

@@ -20,7 +20,7 @@ def main():
     )
 
     result = compute_all_bhinnashtakavarga(chart)
-    html = generate_html(result)
+    html = generate_html(result, chart)
 
     with open(OUTPUT_PATH, "w") as f:
         f.write(html)

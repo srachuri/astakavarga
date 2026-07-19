@@ -80,7 +80,7 @@ class AstakavargaRequestHandler(BaseHTTPRequestHandler):
 
         chart = build_chart(planet_houses=planet_houses)
         result = compute_all_bhinnashtakavarga(chart)
-        html = generate_html(result)
+        html = generate_html(result, chart)
         html = html.replace(
             "</div>\n</body>",
             '<p style="margin-top:2rem"><a href="/" class="btn-ghost">New chart</a></p>\n</div>\n</body>',

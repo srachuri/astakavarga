@@ -33,3 +33,9 @@ def build_chart(planet_houses: dict[str, int]) -> D1Chart:
 
 
 PLANETS = ["Su", "Mo", "Ma", "Me", "Ju", "Ve", "Sa", "As"]
+
+RASHI_NAMES = [
+    "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+    "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
+]
+RASHI_ABBR = ["Ari", "Tau", "Gem", "Can", "Leo", "Vir", "Lib", "Sco", "Sgr", "Cap", "Aqu", "Pis"]

@@ -13,13 +13,18 @@ since both are derived directly from Shadbala's sub-components. Rahu/Ketu
 may be placed in the chart for display but are excluded from all bala math
 — classical Shadbala has no formula for the nodes.
 
-This is a new sibling package to `astakavarga/`, not an extension of it:
+This is a new sibling project, not an extension of Ashtakavarga:
 Ashtakavarga's `D1Chart` only tracks which house a planet occupies
 (Kalapurusha-fixed houses), but Shadbala needs exact longitude (sign +
-D°M'S") for Uchcha Bala, Dig Bala, Ayana Bala, etc. `astakavarga/theme.py`
+D°M'S") for Uchcha Bala, Dig Bala, Ayana Bala, etc. The two systems live in
+separate, self-contained top-level project directories —
+`astakavarga/` and `shadbala/` — each with its own package, entry-point
+scripts, tests, and README, per the repo's directory-per-project
+convention. The Shadbala project reuses `astakavarga/astakavarga/theme.py`
 and the South-Indian diamond-diagram approach from
-`astakavarga/chart_diagram.py` are reused for visual consistency, but the
-chart model, constants, and engine are new.
+`astakavarga/astakavarga/chart_diagram.py` (copied and generalized, not
+imported cross-project, so each project stays independently runnable) for
+visual consistency, but the chart model, constants, and engine are new.
 
 ## Data model
 
@@ -206,21 +211,22 @@ shadbala/report/
   ishta_kashta_page.py
 ```
 
-- `shadbala_html_report.py` (root entry point) computes everything from a
-  hardcoded example chart and writes a `shadbala_report/` directory:
+- `shadbala/html_report.py` (entry point, run from inside the `shadbala/`
+  project directory) computes everything from a hardcoded example chart
+  and writes a `shadbala_report/` directory (inside `shadbala/`):
   `index.html`, `sthana_bala.html`, `dig_bala.html`, `kala_bala.html`,
   `chesta_bala.html`, `naisargika_bala.html`, `drik_bala.html`,
   `bhava_bala.html`, `ishta_kashta.html`.
-- `shadbala/server.py` + root `shadbala_webapp.py` serve the same pages as
-  HTTP routes (`/`, `/bala/sthana`, `/bala/dig`, `/bala/kala`,
+- `shadbala/shadbala/server.py` + `shadbala/webapp.py` serve the same
+  pages as HTTP routes (`/`, `/bala/sthana`, `/bala/dig`, `/bala/kala`,
   `/bala/chesta`, `/bala/naisargika`, `/bala/drik`, `/bhava`,
   `/ishta-kashta`), plus `/` GET serving the chart-input form (planet
   picker + sign/D°M'S°/retrograde/motion fields + birth-context fields) and
   `/compute` POST building the `Chart` and redirecting into the report
   pages.
-- `shadbala_example.py` (root entry point) prints a plain-text summary
-  (six bala totals + grand total per planet) to the terminal, no HTML —
-  mirrors `example.py`'s role for Ashtakavarga.
+- `shadbala/example.py` (entry point) prints a plain-text summary (six
+  bala totals + grand total per planet) to the terminal, no HTML — mirrors
+  `astakavarga/example.py`'s role for Ashtakavarga.
 
 Each bala page's accordion panel shows, per planet: the sub-component
 name, the raw inputs used, the rule/formula applied (in a plain-English
@@ -250,47 +256,69 @@ Mirrors Ashtakavarga's two-layer approach, per module:
 
 ## Module layout
 
+Repo root now holds two independent, self-contained project directories
+(Ashtakavarga already restructured to match this shape):
+
 ```
+astakavarga/
+  astakavarga/          # existing package, unchanged internals
+  tests/
+  webapp.py
+  html_report.py
+  example.py
+  README.md
+  astakavarga_report.html   # generated
+
 shadbala/
-  __init__.py
-  models.py
-  constants.py
-  vargas.py
-  sthana_bala.py
-  dig_bala.py
-  kala_bala.py
-  chesta_bala.py
-  naisargika_bala.py
-  drik_bala.py
-  total_shadbala.py
-  bhava_bala.py
-  ishta_kashta.py
-  server.py
-  form.py               # chart-input HTML + JS (planet picker, D/M/S fields, birth context)
-  report/
+  shadbala/                  # the importable package
     __init__.py
-    nav.py
-    accordion.py
-    index_page.py
-    bala_page.py
-    bhava_bala_page.py
-    ishta_kashta_page.py
-shadbala_webapp.py
-shadbala_html_report.py
-shadbala_example.py
-tests/
-  test_shadbala_constants.py
-  test_vargas.py
-  test_sthana_bala.py
-  test_dig_bala.py
-  test_kala_bala.py
-  test_chesta_bala.py
-  test_naisargika_bala.py
-  test_drik_bala.py
-  test_bhava_bala.py
-  test_ishta_kashta.py
-  test_shadbala_report.py
+    models.py
+    constants.py
+    vargas.py
+    sthana_bala.py
+    dig_bala.py
+    kala_bala.py
+    chesta_bala.py
+    naisargika_bala.py
+    drik_bala.py
+    total_shadbala.py
+    bhava_bala.py
+    ishta_kashta.py
+    server.py
+    form.py               # chart-input HTML + JS (planet picker, D/M/S fields, birth context)
+    theme.py              # copied/adapted from astakavarga's theme, independent copy
+    chart_diagram.py      # copied/adapted, generalized for varga (rashi-based) charts
+    report/
+      __init__.py
+      nav.py
+      accordion.py
+      index_page.py
+      bala_page.py
+      bhava_bala_page.py
+      ishta_kashta_page.py
+  tests/
+    test_shadbala_constants.py
+    test_vargas.py
+    test_sthana_bala.py
+    test_dig_bala.py
+    test_kala_bala.py
+    test_chesta_bala.py
+    test_naisargika_bala.py
+    test_drik_bala.py
+    test_bhava_bala.py
+    test_ishta_kashta.py
+    test_shadbala_report.py
+  webapp.py
+  html_report.py
+  example.py
+  README.md
+
+README.md               # short root index linking astakavarga/README.md and shadbala/README.md
 ```
+
+Each project directory is independently runnable: `cd shadbala && python3
+webapp.py` / `python3 html_report.py` / `python3 example.py` / `python3 -m
+pytest`, exactly mirroring how `astakavarga/` now works.
 
 ## Documented simplifications (surfaced in the report, not hidden)
 

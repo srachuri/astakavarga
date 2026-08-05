@@ -109,3 +109,87 @@ def test_post_compute_with_missing_lagna_returns_400_with_error():
             body = exc.read().decode("utf-8")
             assert "Missing placement" in body
             assert "Lagna" in body
+
+
+def test_parse_chart_fields_rejects_non_integer_lagna_rashi():
+    """Non-integer lagna_rashi should be treated as missing."""
+    fields = {
+        "lagna_rashi": ["abc"],
+        "rashi_3__Su": ["on"],
+        "rashi_10__Mo": ["on"],
+        "rashi_7__Ma": ["on"],
+        "rashi_4__Me": ["on"],
+        "rashi_1__Ju": ["on"],
+        "rashi_4__Ve": ["on"],
+        "rashi_1__Sa": ["on"],
+    }
+    chart, missing = parse_chart_fields(fields)
+    assert chart is None
+    assert "Lagna" in missing
+
+
+def test_parse_chart_fields_rejects_out_of_range_lagna_rashi():
+    """lagna_rashi outside 1-12 should be treated as missing."""
+    fields = {
+        "lagna_rashi": ["99"],
+        "rashi_3__Su": ["on"],
+        "rashi_10__Mo": ["on"],
+        "rashi_7__Ma": ["on"],
+        "rashi_4__Me": ["on"],
+        "rashi_1__Ju": ["on"],
+        "rashi_4__Ve": ["on"],
+        "rashi_1__Sa": ["on"],
+    }
+    chart, missing = parse_chart_fields(fields)
+    assert chart is None
+    assert "Lagna" in missing
+
+
+def test_post_compute_with_non_integer_lagna_rashi_returns_400_with_error():
+    """HTTP request with non-integer lagna_rashi should return 400, not drop connection."""
+    form_data = {
+        "lagna_rashi": "abc",
+        "rashi_3__Su": "on",
+        "rashi_10__Mo": "on",
+        "rashi_7__Ma": "on",
+        "rashi_4__Me": "on",
+        "rashi_1__Ju": "on",
+        "rashi_4__Ve": "on",
+        "rashi_1__Sa": "on",
+    }
+    with running_server() as base_url:
+        data = urlencode(form_data).encode("utf-8")
+        request = urllib.request.Request(f"{base_url}/compute", data=data, method="POST")
+        try:
+            urllib.request.urlopen(request)
+            assert False, "expected HTTPError"
+        except urllib.error.HTTPError as exc:
+            assert exc.code == 400
+            body = exc.read().decode("utf-8")
+            assert "Missing placement" in body
+            assert "Lagna" in body
+
+
+def test_post_compute_with_out_of_range_lagna_rashi_returns_400_with_error():
+    """HTTP request with out-of-range lagna_rashi should return 400."""
+    form_data = {
+        "lagna_rashi": "99",
+        "rashi_3__Su": "on",
+        "rashi_10__Mo": "on",
+        "rashi_7__Ma": "on",
+        "rashi_4__Me": "on",
+        "rashi_1__Ju": "on",
+        "rashi_4__Ve": "on",
+        "rashi_1__Sa": "on",
+    }
+    with running_server() as base_url:
+        data = urlencode(form_data).encode("utf-8")
+        request = urllib.request.Request(f"{base_url}/compute", data=data, method="POST")
+        try:
+            urllib.request.urlopen(request)
+            assert False, "expected HTTPError"
+        except urllib.error.HTTPError as exc:
+            assert exc.code == 400
+            body = exc.read().decode("utf-8")
+            assert "Missing placement" in body
+            assert "Lagna" in body

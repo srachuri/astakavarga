@@ -16,6 +16,11 @@ class Chart:
     planets: dict[str, int]
     nodes: dict[str, int] = field(default_factory=dict)
 
+    def __post_init__(self) -> None:
+        missing = set(PLANETS) - set(self.planets)
+        if missing:
+            raise ValueError(f"Chart is missing required planet(s): {', '.join(sorted(missing))}")
+
     def house_of_rashi(self, rashi: int) -> int:
         """House number (1-12) counted from lagna_rashi. House 1 = lagna_rashi's sign."""
         return (rashi - self.lagna_rashi) % 12 + 1

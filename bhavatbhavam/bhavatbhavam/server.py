@@ -26,7 +26,14 @@ def parse_chart_fields(fields: dict[str, list[str]]) -> tuple[Chart | None, list
     required is missing.
     """
     lagna_values = fields.get("lagna_rashi")
-    lagna_rashi = int(lagna_values[0]) if lagna_values else None
+    lagna_rashi = None
+    if lagna_values:
+        try:
+            candidate = int(lagna_values[0])
+            if 1 <= candidate <= 12:
+                lagna_rashi = candidate
+        except ValueError:
+            pass
 
     planets: dict[str, int] = {}
     nodes: dict[str, int] = {}

@@ -1,6 +1,6 @@
 """
 Read-only rendering of a bhavatbhavam Chart as a South Indian Rasi-chart
-diamond. Cells are fixed by rashi (Aries always top-left of the top row,
+diamond. Cells are fixed by rashi (Pisces at top-left of the top row,
 proceeding clockwise, matching the classical South Indian layout) — unlike
 Kalapurusha charts, the real Lagna determines which cell is labelled
 "House 1", not which cell holds Aries. Grid positions are an independent

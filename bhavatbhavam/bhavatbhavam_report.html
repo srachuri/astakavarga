@@ -1,0 +1,295 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhavat Bhavam Report</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root {
+  --ink: #12142b;
+  --panel: #1c1e3e;
+  --panel-2: #242759;
+  --brass: #c6a15b;
+  --brass-dim: #6b6142;
+  --parchment: #efe7d8;
+  --vermillion: #d6572e;
+  --muted: #7377a0;
+  --font-display: 'Marcellus', Georgia, serif;
+  --font-body: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+* { box-sizing: border-box; }
+body {
+  background:
+    radial-gradient(ellipse at top, rgba(198,161,91,0.07), transparent 55%),
+    var(--ink);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 3rem 1.5rem 4rem;
+  line-height: 1.5;
+}
+.page { max-width: 880px; margin: 0 auto; }
+a { color: var(--brass); }
+::selection { background: var(--vermillion); color: var(--ink); }
+:focus-visible {
+  outline: 2px solid var(--vermillion);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0 0 0.6rem;
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.4rem;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.75rem;
+  color: var(--parchment);
+}
+p.hint {
+  color: var(--muted);
+  max-width: 62ch;
+  margin: 0 0 2.25rem;
+  font-size: 0.98rem;
+}
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: var(--vermillion);
+  border: none;
+  border-radius: 3px;
+  padding: 0.65rem 1.4rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover {
+  box-shadow: 0 0 0 3px rgba(214,87,46,0.25);
+}
+.btn:active { transform: translateY(1px); }
+.btn-ghost {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--brass);
+  text-decoration: none;
+  border: 1px solid var(--brass-dim);
+  border-radius: 3px;
+  padding: 0.4rem 0.85rem;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.btn-ghost:hover { border-color: var(--brass); color: var(--parchment); }
+.error {
+  color: var(--vermillion);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+
+.chart-diagram {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, minmax(92px, auto));
+  gap: 3px;
+  background: var(--brass-dim);
+  border: 1px solid var(--brass-dim);
+  border-radius: 4px;
+  padding: 3px;
+  margin: 0 0 1.5rem;
+}
+.chart-diagram .cell {
+  background: var(--panel);
+  padding: 0.5rem 0.55rem 0.6rem;
+  min-width: 0;
+}
+.r-12 { grid-column: 1; grid-row: 1; }
+.r-1 { grid-column: 2; grid-row: 1; }
+.r-2 { grid-column: 3; grid-row: 1; }
+.r-3 { grid-column: 4; grid-row: 1; }
+.r-11 { grid-column: 1; grid-row: 2; }
+.r-4 { grid-column: 4; grid-row: 2; }
+.r-10 { grid-column: 1; grid-row: 3; }
+.r-5 { grid-column: 4; grid-row: 3; }
+.r-9 { grid-column: 1; grid-row: 4; }
+.r-8 { grid-column: 2; grid-row: 4; }
+.r-7 { grid-column: 3; grid-row: 4; }
+.r-6 { grid-column: 4; grid-row: 4; }
+.chart-diagram .center-panel {
+  grid-column: 2 / 4;
+  grid-row: 2 / 4;
+  background: var(--panel-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.chart-diagram .center-mark {
+  font-family: var(--font-display);
+  color: var(--brass);
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+}
+.cell-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--brass);
+  margin: 0 0 0.35rem;
+}
+.cell-label .rashi-note {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+.cell-label .lagna-mark {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.62rem;
+  color: var(--vermillion);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+.badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.12rem 0.38rem;
+  border-radius: 2px;
+  border: 1px solid var(--brass-dim);
+  color: var(--muted);
+}
+.badge.filled {
+  background: var(--vermillion);
+  border-color: var(--vermillion);
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .chart-diagram {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+  .chart-diagram .cell { grid-column: auto; grid-row: auto; }
+  .chart-diagram .center-panel { order: -1; }
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: var(--parchment);
+  margin: 3rem 0 0.9rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--brass-dim);
+}
+h2:first-of-type { margin-top: 0.5rem; }
+p.table-caption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: -0.3rem 0 1.1rem;
+  max-width: 62ch;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0 0 1.25rem;
+}
+.tab-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--brass-dim);
+  border-radius: 3px;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+.tab-btn:hover { border-color: var(--brass); color: var(--parchment); }
+.tab-btn.active {
+  background: var(--vermillion);
+  border-color: var(--vermillion);
+  color: var(--ink);
+  font-weight: 600;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.table-scroll {
+  overflow-x: auto;
+  margin: 0 0 1.5rem;
+}
+table {
+  border-collapse: collapse;
+  margin: 0;
+  width: 100%;
+  background: var(--panel);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+th, td {
+  border: 1px solid var(--brass-dim);
+  padding: 0.4rem 0.6rem;
+  text-align: center;
+  color: var(--parchment);
+}
+th {
+  background: var(--panel-2);
+  color: var(--brass);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+td.interp {
+  text-align: left;
+  max-width: 34ch;
+}
+tr.marquee td {
+  box-shadow: inset 0 0 0 2px var(--brass);
+}
+.marquee-note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.76rem;
+  margin-top: 0.25rem;
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="eyebrow">Bhavat Bhavam</div>
+<h1>Bhavat Bhavam Report</h1>
+<h2>Your Chart</h2><div class="chart-diagram"><div class="cell r-1"><div class="cell-label">House 9<span class="rashi-note">Aries</span></div><div class="badges"><span class="badge filled">Ju</span><span class="badge filled">Sa</span></div></div><div class="cell r-2"><div class="cell-label">House 10<span class="rashi-note">Taurus</span></div><div class="badges"><span class="badge filled">Ra</span></div></div><div class="cell r-3"><div class="cell-label">House 11<span class="rashi-note">Gemini</span></div><div class="badges"><span class="badge filled">Su</span></div></div><div class="cell r-4"><div class="cell-label">House 12<span class="rashi-note">Cancer</span></div><div class="badges"><span class="badge filled">Me</span><span class="badge filled">Ve</span></div></div><div class="cell r-5"><div class="cell-label">House 1<span class="lagna-mark">Lagna</span><span class="rashi-note">Leo</span></div><div class="badges"><span class="badge">&mdash;</span></div></div><div class="cell r-6"><div class="cell-label">House 2<span class="rashi-note">Virgo</span></div><div class="badges"><span class="badge">&mdash;</span></div></div><div class="cell r-7"><div class="cell-label">House 3<span class="rashi-note">Libra</span></div><div class="badges"><span class="badge filled">Ma</span></div></div><div class="cell r-8"><div class="cell-label">House 4<span class="rashi-note">Scorpio</span></div><div class="badges"><span class="badge filled">Ke</span></div></div><div class="cell r-9"><div class="cell-label">House 5<span class="rashi-note">Sagittarius</span></div><div class="badges"><span class="badge">&mdash;</span></div></div><div class="cell r-10"><div class="cell-label">House 6<span class="rashi-note">Capricorn</span></div><div class="badges"><span class="badge filled">Mo</span></div></div><div class="cell r-11"><div class="cell-label">House 7<span class="rashi-note">Aquarius</span></div><div class="badges"><span class="badge">&mdash;</span></div></div><div class="cell r-12"><div class="cell-label">House 8<span class="rashi-note">Pisces</span></div><div class="badges"><span class="badge">&mdash;</span></div></div><div class="cell center-panel"><div class="center-mark">&#10022;</div></div></div>
+<h2>House-from-House Matrix</h2>
+<p class="table-caption">Select a base house to see all 12 positions counted from it as a temporary Lagna. Highlighted rows mark the classically significant offsets (2nd/6th/11th/12th) or a specifically named combination.</p>
+<div class="tabs"><button type="button" class="tab-btn active" data-house="1" onclick="showTab(1)">House 1</button><button type="button" class="tab-btn" data-house="2" onclick="showTab(2)">House 2</button><button type="button" class="tab-btn" data-house="3" onclick="showTab(3)">House 3</button><button type="button" class="tab-btn" data-house="4" onclick="showTab(4)">House 4</button><button type="button" class="tab-btn" data-house="5" onclick="showTab(5)">House 5</button><button type="button" class="tab-btn" data-house="6" onclick="showTab(6)">House 6</button><button type="button" class="tab-btn" data-house="7" onclick="showTab(7)">House 7</button><button type="button" class="tab-btn" data-house="8" onclick="showTab(8)">House 8</button><button type="button" class="tab-btn" data-house="9" onclick="showTab(9)">House 9</button><button type="button" class="tab-btn" data-house="10" onclick="showTab(10)">House 10</button><button type="button" class="tab-btn" data-house="11" onclick="showTab(11)">House 11</button><button type="button" class="tab-btn" data-house="12" onclick="showTab(12)">House 12</button></div>
+<div class="tab-panel active" data-house="1"><div class="table-scroll"><table><tr><th>Offset</th><th>Derived House</th><th>Sign</th><th>Planets</th><th>Lord</th><th>Lord's House</th><th>Interpretation</th></tr><tr><td>1st</td><td>1</td><td>Leo</td><td>&mdash;</td><td>Su</td><td>11</td><td class="interp">The 1st house from the 1st (self & identity) is house 1: the identity/self of self & identity.</td></tr><tr class="marquee"><td>2nd</td><td>2</td><td>Vir</td><td>&mdash;</td><td>Me</td><td>12</td><td class="interp">The 2nd house from the 1st (self & identity) is house 2: the resources/support of self & identity.</td></tr><tr><td>3rd</td><td>3</td><td>Lib</td><td>Ma</td><td>Ve</td><td>12</td><td class="interp">The 3rd house from the 1st (self & identity) is house 3: the effort behind self & identity.</td></tr><tr><td>4th</td><td>4</td><td>Sco</td><td>Ke</td><td>Ma</td><td>3</td><td class="interp">The 4th house from the 1st (self & identity) is house 4: the comfort/foundation of self & identity.</td></tr><tr><td>5th</td><td>5</td><td>Sgr</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 5th house from the 1st (self & identity) is house 5: the creative fruits of self & identity.</td></tr><tr class="marquee"><td>6th</td><td>6</td><td>Cap</td><td>Mo</td><td>Sa</td><td>9</td><td class="interp">The 6th house from the 1st (self & identity) is house 6: obstacles/debts to self & identity.</td></tr><tr><td>7th</td><td>7</td><td>Aqu</td><td>&mdash;</td><td>Sa</td><td>9</td><td class="interp">The 7th house from the 1st (self & identity) is house 7: the counterpart/opposition to self & identity.</td></tr><tr><td>8th</td><td>8</td><td>Pis</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 8th house from the 1st (self & identity) is house 8: the transformation/crisis within self & identity.</td></tr><tr><td>9th</td><td>9</td><td>Ari</td><td>Ju, Sa</td><td>Ma</td><td>3</td><td class="interp">The 9th house from the 1st (self & identity) is house 9: the fortune/expansion of self & identity.</td></tr><tr><td>10th</td><td>10</td><td>Tau</td><td>Ra</td><td>Ve</td><td>12</td><td class="interp">The 10th house from the 1st (self & identity) is house 10: the culmination/action of self & identity.</td></tr><tr class="marquee"><td>11th</td><td>11</td><td>Gem</td><td>Su</td><td>Me</td><td>12</td><td class="interp">The 11th house from the 1st (self & identity) is house 11: the gains from self & identity.</td></tr><tr class="marquee"><td>12th</td><td>12</td><td>Can</td><td>Me, Ve</td><td>Mo</td><td>6</td><td class="interp">The 12th house from the 1st (self & identity) is house 12: the loss/expenditure of self & identity.</td></tr></table></div></div><div class="tab-panel" data-house="2"><div class="table-scroll"><table><tr><th>Offset</th><th>Derived House</th><th>Sign</th><th>Planets</th><th>Lord</th><th>Lord's House</th><th>Interpretation</th></tr><tr><td>1st</td><td>2</td><td>Vir</td><td>&mdash;</td><td>Me</td><td>12</td><td class="interp">The 1st house from the 2nd (wealth & family) is house 2: the identity/self of wealth & family.</td></tr><tr class="marquee"><td>2nd</td><td>3</td><td>Lib</td><td>Ma</td><td>Ve</td><td>12</td><td class="interp">The 2nd house from the 2nd (wealth & family) is house 3: the resources/support of wealth & family.</td></tr><tr><td>3rd</td><td>4</td><td>Sco</td><td>Ke</td><td>Ma</td><td>3</td><td class="interp">The 3rd house from the 2nd (wealth & family) is house 4: the effort behind wealth & family.</td></tr><tr><td>4th</td><td>5</td><td>Sgr</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 4th house from the 2nd (wealth & family) is house 5: the comfort/foundation of wealth & family.</td></tr><tr><td>5th</td><td>6</td><td>Cap</td><td>Mo</td><td>Sa</td><td>9</td><td class="interp">The 5th house from the 2nd (wealth & family) is house 6: the creative fruits of wealth & family.</td></tr><tr class="marquee"><td>6th</td><td>7</td><td>Aqu</td><td>&mdash;</td><td>Sa</td><td>9</td><td class="interp">The 6th house from the 2nd (wealth & family) is house 7: obstacles/debts to wealth & family.</td></tr><tr><td>7th</td><td>8</td><td>Pis</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 7th house from the 2nd (wealth & family) is house 8: the counterpart/opposition to wealth & family.</td></tr><tr><td>8th</td><td>9</td><td>Ari</td><td>Ju, Sa</td><td>Ma</td><td>3</td><td class="interp">The 8th house from the 2nd (wealth & family) is house 9: the transformation/crisis within wealth & family.</td></tr><tr><td>9th</td><td>10</td><td>Tau</td><td>Ra</td><td>Ve</td><td>12</td><td class="interp">The 9th house from the 2nd (wealth & family) is house 10: the fortune/expansion of wealth & family.</td></tr><tr><td>10th</td><td>11</td><td>Gem</td><td>Su</td><td>Me</td><td>12</td><td class="interp">The 10th house from the 2nd (wealth & family) is house 11: the culmination/action of wealth & family.</td></tr><tr class="marquee"><td>11th</td><td>12</td><td>Can</td><td>Me, Ve</td><td>Mo</td><td>6</td><td class="interp">The 11th house from the 2nd (wealth & family) is house 12: the gains from wealth & family.</td></tr><tr class="marquee"><td>12th</td><td>1</td><td>Leo</td><td>&mdash;</td><td>Su</td><td>11</td><td class="interp">The 12th house from the 2nd (wealth & family) is house 1: the loss/expenditure of wealth & family.</td></tr></table></div></div><div class="tab-panel" data-house="3"><div class="table-scroll"><table><tr><th>Offset</th><th>Derived House</th><th>Sign</th><th>Planets</th><th>Lord</th><th>Lord's House</th><th>Interpretation</th></tr><tr><td>1st</td><td>3</td><td>Lib</td><td>Ma</td><td>Ve</td><td>12</td><td class="interp">The 1st house from the 3rd (effort & siblings) is house 3: the identity/self of effort & siblings.</td></tr><tr class="marquee"><td>2nd</td><td>4</td><td>Sco</td><td>Ke</td><td>Ma</td><td>3</td><td class="interp">The 2nd house from the 3rd (effort & siblings) is house 4: the resources/support of effort & siblings.</td></tr><tr><td>3rd</td><td>5</td><td>Sgr</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 3rd house from the 3rd (effort & siblings) is house 5: the effort behind effort & siblings.</td></tr><tr><td>4th</td><td>6</td><td>Cap</td><td>Mo</td><td>Sa</td><td>9</td><td class="interp">The 4th house from the 3rd (effort & siblings) is house 6: the comfort/foundation of effort & siblings.</td></tr><tr><td>5th</td><td>7</td><td>Aqu</td><td>&mdash;</td><td>Sa</td><td>9</td><td class="interp">The 5th house from the 3rd (effort & siblings) is house 7: the creative fruits of effort & siblings.</td></tr><tr class="marquee"><td>6th</td><td>8</td><td>Pis</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 6th house from the 3rd (effort & siblings) is house 8: obstacles/debts to effort & siblings.</td></tr><tr><td>7th</td><td>9</td><td>Ari</td><td>Ju, Sa</td><td>Ma</td><td>3</td><td class="interp">The 7th house from the 3rd (effort & siblings) is house 9: the counterpart/opposition to effort & siblings.</td></tr><tr><td>8th</td><td>10</td><td>Tau</td><td>Ra</td><td>Ve</td><td>12</td><td class="interp">The 8th house from the 3rd (effort & siblings) is house 10: the transformation/crisis within effort & siblings.</td></tr><tr><td>9th</td><td>11</td><td>Gem</td><td>Su</td><td>Me</td><td>12</td><td class="interp">The 9th house from the 3rd (effort & siblings) is house 11: the fortune/expansion of effort & siblings.</td></tr><tr><td>10th</td><td>12</td><td>Can</td><td>Me, Ve</td><td>Mo</td><td>6</td><td class="interp">The 10th house from the 3rd (effort & siblings) is house 12: the culmination/action of effort & siblings.</td></tr><tr class="marquee"><td>11th</td><td>1</td><td>Leo</td><td>&mdash;</td><td>Su</td><td>11</td><td class="interp">The 11th house from the 3rd (effort & siblings) is house 1: the gains from effort & siblings.</td></tr><tr class="marquee"><td>12th</td><td>2</td><td>Vir</td><td>&mdash;</td><td>Me</td><td>12</td><td class="interp">The 12th house from the 3rd (effort & siblings) is house 2: the loss/expenditure of effort & siblings.</td></tr></table></div></div><div class="tab-panel" data-house="4"><div class="table-scroll"><table><tr><th>Offset</th><th>Derived House</th><th>Sign</th><th>Planets</th><th>Lord</th><th>Lord's House</th><th>Interpretation</th></tr><tr><td>1st</td><td>4</td><td>Sco</td><td>Ke</td><td>Ma</td><td>3</td><td class="interp">The 1st house from the 4th (home & mother) is house 4: the identity/self of home & mother.</td></tr><tr class="marquee"><td>2nd</td><td>5</td><td>Sgr</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 2nd house from the 4th (home & mother) is house 5: the resources/support of home & mother.</td></tr><tr><td>3rd</td><td>6</td><td>Cap</td><td>Mo</td><td>Sa</td><td>9</td><td class="interp">The 3rd house from the 4th (home & mother) is house 6: the effort behind home & mother.</td></tr><tr><td>4th</td><td>7</td><td>Aqu</td><td>&mdash;</td><td>Sa</td><td>9</td><td class="interp">The 4th house from the 4th (home & mother) is house 7: the comfort/foundation of home & mother.</td></tr><tr><td>5th</td><td>8</td><td>Pis</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 5th house from the 4th (home & mother) is house 8: the creative fruits of home & mother.</td></tr><tr class="marquee"><td>6th</td><td>9</td><td>Ari</td><td>Ju, Sa</td><td>Ma</td><td>3</td><td class="interp">The 6th house from the 4th (home & mother) is house 9: obstacles/debts to home & mother.</td></tr><tr><td>7th</td><td>10</td><td>Tau</td><td>Ra</td><td>Ve</td><td>12</td><td class="interp">The 7th house from the 4th (home & mother) is house 10: the counterpart/opposition to home & mother.</td></tr><tr><td>8th</td><td>11</td><td>Gem</td><td>Su</td><td>Me</td><td>12</td><td class="interp">The 8th house from the 4th (home & mother) is house 11: the transformation/crisis within home & mother.</td></tr><tr><td>9th</td><td>12</td><td>Can</td><td>Me, Ve</td><td>Mo</td><td>6</td><td class="interp">The 9th house from the 4th (home & mother) is house 12: the fortune/expansion of home & mother.</td></tr><tr><td>10th</td><td>1</td><td>Leo</td><td>&mdash;</td><td>Su</td><td>11</td><td class="interp">The 10th house from the 4th (home & mother) is house 1: the culmination/action of home & mother.</td></tr><tr class="marquee"><td>11th</td><td>2</td><td>Vir</td><td>&mdash;</td><td>Me</td><td>12</td><td class="interp">The 11th house from the 4th (home & mother) is house 2: the gains from home & mother.</td></tr><tr class="marquee"><td>12th</td><td>3</td><td>Lib</td><td>Ma</td><td>Ve</td><td>12</td><td class="interp">The 12th house from the 4th (home & mother) is house 3: the loss/expenditure of home & mother.</td></tr></table></div></div><div class="tab-panel" data-house="5"><div class="table-scroll"><table><tr><th>Offset</th><th>Derived House</th><th>Sign</th><th>Planets</th><th>Lord</th><th>Lord's House</th><th>Interpretation</th></tr><tr><td>1st</td><td>5</td><td>Sgr</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 1st house from the 5th (children & creativity) is house 5: the identity/self of children & creativity.</td></tr><tr class="marquee"><td>2nd</td><td>6</td><td>Cap</td><td>Mo</td><td>Sa</td><td>9</td><td class="interp">The 2nd house from the 5th (children & creativity) is house 6: the resources/support of children & creativity.</td></tr><tr><td>3rd</td><td>7</td><td>Aqu</td><td>&mdash;</td><td>Sa</td><td>9</td><td class="interp">The 3rd house from the 5th (children & creativity) is house 7: the effort behind children & creativity.</td></tr><tr><td>4th</td><td>8</td><td>Pis</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 4th house from the 5th (children & creativity) is house 8: the comfort/foundation of children & creativity.</td></tr><tr><td>5th</td><td>9</td><td>Ari</td><td>Ju, Sa</td><td>Ma</td><td>3</td><td class="interp">The 5th house from the 5th (children & creativity) is house 9: the creative fruits of children & creativity.</td></tr><tr class="marquee"><td>6th</td><td>10</td><td>Tau</td><td>Ra</td><td>Ve</td><td>12</td><td class="interp">The 6th house from the 5th (children & creativity) is house 10: obstacles/debts to children & creativity.</td></tr><tr><td>7th</td><td>11</td><td>Gem</td><td>Su</td><td>Me</td><td>12</td><td class="interp">The 7th house from the 5th (children & creativity) is house 11: the counterpart/opposition to children & creativity.</td></tr><tr><td>8th</td><td>12</td><td>Can</td><td>Me, Ve</td><td>Mo</td><td>6</td><td class="interp">The 8th house from the 5th (children & creativity) is house 12: the transformation/crisis within children & creativity.</td></tr><tr><td>9th</td><td>1</td><td>Leo</td><td>&mdash;</td><td>Su</td><td>11</td><td class="interp">The 9th house from the 5th (children & creativity) is house 1: the fortune/expansion of children & creativity.</td></tr><tr><td>10th</td><td>2</td><td>Vir</td><td>&mdash;</td><td>Me</td><td>12</td><td class="interp">The 10th house from the 5th (children & creativity) is house 2: the culmination/action of children & creativity.</td></tr><tr class="marquee"><td>11th</td><td>3</td><td>Lib</td><td>Ma</td><td>Ve</td><td>12</td><td class="interp">The 11th house from the 5th (children & creativity) is house 3: the gains from children & creativity.</td></tr><tr class="marquee"><td>12th</td><td>4</td><td>Sco</td><td>Ke</td><td>Ma</td><td>3</td><td class="interp">The 12th house from the 5th (children & creativity) is house 4: the loss/expenditure of children & creativity.</td></tr></table></div></div><div class="tab-panel" data-house="6"><div class="table-scroll"><table><tr><th>Offset</th><th>Derived House</th><th>Sign</th><th>Planets</th><th>Lord</th><th>Lord's House</th><th>Interpretation</th></tr><tr><td>1st</td><td>6</td><td>Cap</td><td>Mo</td><td>Sa</td><td>9</td><td class="interp">The 1st house from the 6th (obstacles & service) is house 6: the identity/self of obstacles & service.</td></tr><tr class="marquee"><td>2nd</td><td>7</td><td>Aqu</td><td>&mdash;</td><td>Sa</td><td>9</td><td class="interp">The 2nd house from the 6th (obstacles & service) is house 7: the resources/support of obstacles & service.</td></tr><tr><td>3rd</td><td>8</td><td>Pis</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 3rd house from the 6th (obstacles & service) is house 8: the effort behind obstacles & service.</td></tr><tr><td>4th</td><td>9</td><td>Ari</td><td>Ju, Sa</td><td>Ma</td><td>3</td><td class="interp">The 4th house from the 6th (obstacles & service) is house 9: the comfort/foundation of obstacles & service.</td></tr><tr><td>5th</td><td>10</td><td>Tau</td><td>Ra</td><td>Ve</td><td>12</td><td class="interp">The 5th house from the 6th (obstacles & service) is house 10: the creative fruits of obstacles & service.</td></tr><tr class="marquee"><td>6th</td><td>11</td><td>Gem</td><td>Su</td><td>Me</td><td>12</td><td class="interp">The 6th house from the 6th (obstacles & service) is house 11: obstacles/debts to obstacles & service.</td></tr><tr><td>7th</td><td>12</td><td>Can</td><td>Me, Ve</td><td>Mo</td><td>6</td><td class="interp">The 7th house from the 6th (obstacles & service) is house 12: the counterpart/opposition to obstacles & service.</td></tr><tr><td>8th</td><td>1</td><td>Leo</td><td>&mdash;</td><td>Su</td><td>11</td><td class="interp">The 8th house from the 6th (obstacles & service) is house 1: the transformation/crisis within obstacles & service.</td></tr><tr><td>9th</td><td>2</td><td>Vir</td><td>&mdash;</td><td>Me</td><td>12</td><td class="interp">The 9th house from the 6th (obstacles & service) is house 2: the fortune/expansion of obstacles & service.</td></tr><tr><td>10th</td><td>3</td><td>Lib</td><td>Ma</td><td>Ve</td><td>12</td><td class="interp">The 10th house from the 6th (obstacles & service) is house 3: the culmination/action of obstacles & service.</td></tr><tr class="marquee"><td>11th</td><td>4</td><td>Sco</td><td>Ke</td><td>Ma</td><td>3</td><td class="interp">The 11th house from the 6th (obstacles & service) is house 4: the gains from obstacles & service.</td></tr><tr class="marquee"><td>12th</td><td>5</td><td>Sgr</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 12th house from the 6th (obstacles & service) is house 5: the loss/expenditure of obstacles & service.</td></tr></table></div></div><div class="tab-panel" data-house="7"><div class="table-scroll"><table><tr><th>Offset</th><th>Derived House</th><th>Sign</th><th>Planets</th><th>Lord</th><th>Lord's House</th><th>Interpretation</th></tr><tr><td>1st</td><td>7</td><td>Aqu</td><td>&mdash;</td><td>Sa</td><td>9</td><td class="interp">The 1st house from the 7th (partnership & marriage) is house 7: the identity/self of partnership & marriage.</td></tr><tr class="marquee"><td>2nd</td><td>8</td><td>Pis</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 2nd house from the 7th (partnership & marriage) is house 8: the resources/support of partnership & marriage.</td></tr><tr><td>3rd</td><td>9</td><td>Ari</td><td>Ju, Sa</td><td>Ma</td><td>3</td><td class="interp">The 3rd house from the 7th (partnership & marriage) is house 9: the effort behind partnership & marriage.</td></tr><tr><td>4th</td><td>10</td><td>Tau</td><td>Ra</td><td>Ve</td><td>12</td><td class="interp">The 4th house from the 7th (partnership & marriage) is house 10: the comfort/foundation of partnership & marriage.</td></tr><tr><td>5th</td><td>11</td><td>Gem</td><td>Su</td><td>Me</td><td>12</td><td class="interp">The 5th house from the 7th (partnership & marriage) is house 11: the creative fruits of partnership & marriage.</td></tr><tr class="marquee"><td>6th</td><td>12</td><td>Can</td><td>Me, Ve</td><td>Mo</td><td>6</td><td class="interp">The 6th house from the 7th (partnership & marriage) is house 12: obstacles/debts to partnership & marriage.</td></tr><tr class="marquee"><td>7th</td><td>1</td><td>Leo</td><td>&mdash;</td><td>Su</td><td>11</td><td class="interp">The 7th house from the 7th (partnership & marriage) is house 1: the counterpart/opposition to partnership & marriage.<span class="marquee-note">7th-from-7th collapses back to the 1st — partner's partner is self.</span></td></tr><tr><td>8th</td><td>2</td><td>Vir</td><td>&mdash;</td><td>Me</td><td>12</td><td class="interp">The 8th house from the 7th (partnership & marriage) is house 2: the transformation/crisis within partnership & marriage.</td></tr><tr><td>9th</td><td>3</td><td>Lib</td><td>Ma</td><td>Ve</td><td>12</td><td class="interp">The 9th house from the 7th (partnership & marriage) is house 3: the fortune/expansion of partnership & marriage.</td></tr><tr><td>10th</td><td>4</td><td>Sco</td><td>Ke</td><td>Ma</td><td>3</td><td class="interp">The 10th house from the 7th (partnership & marriage) is house 4: the culmination/action of partnership & marriage.</td></tr><tr class="marquee"><td>11th</td><td>5</td><td>Sgr</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 11th house from the 7th (partnership & marriage) is house 5: the gains from partnership & marriage.</td></tr><tr class="marquee"><td>12th</td><td>6</td><td>Cap</td><td>Mo</td><td>Sa</td><td>9</td><td class="interp">The 12th house from the 7th (partnership & marriage) is house 6: the loss/expenditure of partnership & marriage.</td></tr></table></div></div><div class="tab-panel" data-house="8"><div class="table-scroll"><table><tr><th>Offset</th><th>Derived House</th><th>Sign</th><th>Planets</th><th>Lord</th><th>Lord's House</th><th>Interpretation</th></tr><tr><td>1st</td><td>8</td><td>Pis</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 1st house from the 8th (transformation & longevity) is house 8: the identity/self of transformation & longevity.</td></tr><tr class="marquee"><td>2nd</td><td>9</td><td>Ari</td><td>Ju, Sa</td><td>Ma</td><td>3</td><td class="interp">The 2nd house from the 8th (transformation & longevity) is house 9: the resources/support of transformation & longevity.</td></tr><tr><td>3rd</td><td>10</td><td>Tau</td><td>Ra</td><td>Ve</td><td>12</td><td class="interp">The 3rd house from the 8th (transformation & longevity) is house 10: the effort behind transformation & longevity.</td></tr><tr><td>4th</td><td>11</td><td>Gem</td><td>Su</td><td>Me</td><td>12</td><td class="interp">The 4th house from the 8th (transformation & longevity) is house 11: the comfort/foundation of transformation & longevity.</td></tr><tr><td>5th</td><td>12</td><td>Can</td><td>Me, Ve</td><td>Mo</td><td>6</td><td class="interp">The 5th house from the 8th (transformation & longevity) is house 12: the creative fruits of transformation & longevity.</td></tr><tr class="marquee"><td>6th</td><td>1</td><td>Leo</td><td>&mdash;</td><td>Su</td><td>11</td><td class="interp">The 6th house from the 8th (transformation & longevity) is house 1: obstacles/debts to transformation & longevity.</td></tr><tr><td>7th</td><td>2</td><td>Vir</td><td>&mdash;</td><td>Me</td><td>12</td><td class="interp">The 7th house from the 8th (transformation & longevity) is house 2: the counterpart/opposition to transformation & longevity.</td></tr><tr class="marquee"><td>8th</td><td>3</td><td>Lib</td><td>Ma</td><td>Ve</td><td>12</td><td class="interp">The 8th house from the 8th (transformation & longevity) is house 3: the transformation/crisis within transformation & longevity.<span class="marquee-note">8th-from-8th — longevity/crisis compounded.</span></td></tr><tr><td>9th</td><td>4</td><td>Sco</td><td>Ke</td><td>Ma</td><td>3</td><td class="interp">The 9th house from the 8th (transformation & longevity) is house 4: the fortune/expansion of transformation & longevity.</td></tr><tr><td>10th</td><td>5</td><td>Sgr</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 10th house from the 8th (transformation & longevity) is house 5: the culmination/action of transformation & longevity.</td></tr><tr class="marquee"><td>11th</td><td>6</td><td>Cap</td><td>Mo</td><td>Sa</td><td>9</td><td class="interp">The 11th house from the 8th (transformation & longevity) is house 6: the gains from transformation & longevity.</td></tr><tr class="marquee"><td>12th</td><td>7</td><td>Aqu</td><td>&mdash;</td><td>Sa</td><td>9</td><td class="interp">The 12th house from the 8th (transformation & longevity) is house 7: the loss/expenditure of transformation & longevity.</td></tr></table></div></div><div class="tab-panel" data-house="9"><div class="table-scroll"><table><tr><th>Offset</th><th>Derived House</th><th>Sign</th><th>Planets</th><th>Lord</th><th>Lord's House</th><th>Interpretation</th></tr><tr><td>1st</td><td>9</td><td>Ari</td><td>Ju, Sa</td><td>Ma</td><td>3</td><td class="interp">The 1st house from the 9th (fortune & dharma) is house 9: the identity/self of fortune & dharma.</td></tr><tr class="marquee"><td>2nd</td><td>10</td><td>Tau</td><td>Ra</td><td>Ve</td><td>12</td><td class="interp">The 2nd house from the 9th (fortune & dharma) is house 10: the resources/support of fortune & dharma.</td></tr><tr><td>3rd</td><td>11</td><td>Gem</td><td>Su</td><td>Me</td><td>12</td><td class="interp">The 3rd house from the 9th (fortune & dharma) is house 11: the effort behind fortune & dharma.</td></tr><tr><td>4th</td><td>12</td><td>Can</td><td>Me, Ve</td><td>Mo</td><td>6</td><td class="interp">The 4th house from the 9th (fortune & dharma) is house 12: the comfort/foundation of fortune & dharma.</td></tr><tr><td>5th</td><td>1</td><td>Leo</td><td>&mdash;</td><td>Su</td><td>11</td><td class="interp">The 5th house from the 9th (fortune & dharma) is house 1: the creative fruits of fortune & dharma.</td></tr><tr class="marquee"><td>6th</td><td>2</td><td>Vir</td><td>&mdash;</td><td>Me</td><td>12</td><td class="interp">The 6th house from the 9th (fortune & dharma) is house 2: obstacles/debts to fortune & dharma.</td></tr><tr><td>7th</td><td>3</td><td>Lib</td><td>Ma</td><td>Ve</td><td>12</td><td class="interp">The 7th house from the 9th (fortune & dharma) is house 3: the counterpart/opposition to fortune & dharma.</td></tr><tr><td>8th</td><td>4</td><td>Sco</td><td>Ke</td><td>Ma</td><td>3</td><td class="interp">The 8th house from the 9th (fortune & dharma) is house 4: the transformation/crisis within fortune & dharma.</td></tr><tr><td>9th</td><td>5</td><td>Sgr</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 9th house from the 9th (fortune & dharma) is house 5: the fortune/expansion of fortune & dharma.</td></tr><tr><td>10th</td><td>6</td><td>Cap</td><td>Mo</td><td>Sa</td><td>9</td><td class="interp">The 10th house from the 9th (fortune & dharma) is house 6: the culmination/action of fortune & dharma.</td></tr><tr class="marquee"><td>11th</td><td>7</td><td>Aqu</td><td>&mdash;</td><td>Sa</td><td>9</td><td class="interp">The 11th house from the 9th (fortune & dharma) is house 7: the gains from fortune & dharma.</td></tr><tr class="marquee"><td>12th</td><td>8</td><td>Pis</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 12th house from the 9th (fortune & dharma) is house 8: the loss/expenditure of fortune & dharma.</td></tr></table></div></div><div class="tab-panel" data-house="10"><div class="table-scroll"><table><tr><th>Offset</th><th>Derived House</th><th>Sign</th><th>Planets</th><th>Lord</th><th>Lord's House</th><th>Interpretation</th></tr><tr><td>1st</td><td>10</td><td>Tau</td><td>Ra</td><td>Ve</td><td>12</td><td class="interp">The 1st house from the 10th (career & status) is house 10: the identity/self of career & status.</td></tr><tr class="marquee"><td>2nd</td><td>11</td><td>Gem</td><td>Su</td><td>Me</td><td>12</td><td class="interp">The 2nd house from the 10th (career & status) is house 11: the resources/support of career & status.</td></tr><tr><td>3rd</td><td>12</td><td>Can</td><td>Me, Ve</td><td>Mo</td><td>6</td><td class="interp">The 3rd house from the 10th (career & status) is house 12: the effort behind career & status.</td></tr><tr><td>4th</td><td>1</td><td>Leo</td><td>&mdash;</td><td>Su</td><td>11</td><td class="interp">The 4th house from the 10th (career & status) is house 1: the comfort/foundation of career & status.</td></tr><tr><td>5th</td><td>2</td><td>Vir</td><td>&mdash;</td><td>Me</td><td>12</td><td class="interp">The 5th house from the 10th (career & status) is house 2: the creative fruits of career & status.</td></tr><tr class="marquee"><td>6th</td><td>3</td><td>Lib</td><td>Ma</td><td>Ve</td><td>12</td><td class="interp">The 6th house from the 10th (career & status) is house 3: obstacles/debts to career & status.</td></tr><tr><td>7th</td><td>4</td><td>Sco</td><td>Ke</td><td>Ma</td><td>3</td><td class="interp">The 7th house from the 10th (career & status) is house 4: the counterpart/opposition to career & status.</td></tr><tr><td>8th</td><td>5</td><td>Sgr</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 8th house from the 10th (career & status) is house 5: the transformation/crisis within career & status.</td></tr><tr><td>9th</td><td>6</td><td>Cap</td><td>Mo</td><td>Sa</td><td>9</td><td class="interp">The 9th house from the 10th (career & status) is house 6: the fortune/expansion of career & status.</td></tr><tr class="marquee"><td>10th</td><td>7</td><td>Aqu</td><td>&mdash;</td><td>Sa</td><td>9</td><td class="interp">The 10th house from the 10th (career & status) is house 7: the culmination/action of career & status.<span class="marquee-note">10th-from-10th — career as seen through career (public standing).</span></td></tr><tr class="marquee"><td>11th</td><td>8</td><td>Pis</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 11th house from the 10th (career & status) is house 8: the gains from career & status.</td></tr><tr class="marquee"><td>12th</td><td>9</td><td>Ari</td><td>Ju, Sa</td><td>Ma</td><td>3</td><td class="interp">The 12th house from the 10th (career & status) is house 9: the loss/expenditure of career & status.</td></tr></table></div></div><div class="tab-panel" data-house="11"><div class="table-scroll"><table><tr><th>Offset</th><th>Derived House</th><th>Sign</th><th>Planets</th><th>Lord</th><th>Lord's House</th><th>Interpretation</th></tr><tr><td>1st</td><td>11</td><td>Gem</td><td>Su</td><td>Me</td><td>12</td><td class="interp">The 1st house from the 11th (gains & aspirations) is house 11: the identity/self of gains & aspirations.</td></tr><tr class="marquee"><td>2nd</td><td>12</td><td>Can</td><td>Me, Ve</td><td>Mo</td><td>6</td><td class="interp">The 2nd house from the 11th (gains & aspirations) is house 12: the resources/support of gains & aspirations.</td></tr><tr><td>3rd</td><td>1</td><td>Leo</td><td>&mdash;</td><td>Su</td><td>11</td><td class="interp">The 3rd house from the 11th (gains & aspirations) is house 1: the effort behind gains & aspirations.</td></tr><tr><td>4th</td><td>2</td><td>Vir</td><td>&mdash;</td><td>Me</td><td>12</td><td class="interp">The 4th house from the 11th (gains & aspirations) is house 2: the comfort/foundation of gains & aspirations.</td></tr><tr><td>5th</td><td>3</td><td>Lib</td><td>Ma</td><td>Ve</td><td>12</td><td class="interp">The 5th house from the 11th (gains & aspirations) is house 3: the creative fruits of gains & aspirations.</td></tr><tr class="marquee"><td>6th</td><td>4</td><td>Sco</td><td>Ke</td><td>Ma</td><td>3</td><td class="interp">The 6th house from the 11th (gains & aspirations) is house 4: obstacles/debts to gains & aspirations.</td></tr><tr><td>7th</td><td>5</td><td>Sgr</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 7th house from the 11th (gains & aspirations) is house 5: the counterpart/opposition to gains & aspirations.</td></tr><tr><td>8th</td><td>6</td><td>Cap</td><td>Mo</td><td>Sa</td><td>9</td><td class="interp">The 8th house from the 11th (gains & aspirations) is house 6: the transformation/crisis within gains & aspirations.</td></tr><tr><td>9th</td><td>7</td><td>Aqu</td><td>&mdash;</td><td>Sa</td><td>9</td><td class="interp">The 9th house from the 11th (gains & aspirations) is house 7: the fortune/expansion of gains & aspirations.</td></tr><tr><td>10th</td><td>8</td><td>Pis</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 10th house from the 11th (gains & aspirations) is house 8: the culmination/action of gains & aspirations.</td></tr><tr class="marquee"><td>11th</td><td>9</td><td>Ari</td><td>Ju, Sa</td><td>Ma</td><td>3</td><td class="interp">The 11th house from the 11th (gains & aspirations) is house 9: the gains from gains & aspirations.</td></tr><tr class="marquee"><td>12th</td><td>10</td><td>Tau</td><td>Ra</td><td>Ve</td><td>12</td><td class="interp">The 12th house from the 11th (gains & aspirations) is house 10: the loss/expenditure of gains & aspirations.</td></tr></table></div></div><div class="tab-panel" data-house="12"><div class="table-scroll"><table><tr><th>Offset</th><th>Derived House</th><th>Sign</th><th>Planets</th><th>Lord</th><th>Lord's House</th><th>Interpretation</th></tr><tr><td>1st</td><td>12</td><td>Can</td><td>Me, Ve</td><td>Mo</td><td>6</td><td class="interp">The 1st house from the 12th (loss & liberation) is house 12: the identity/self of loss & liberation.</td></tr><tr class="marquee"><td>2nd</td><td>1</td><td>Leo</td><td>&mdash;</td><td>Su</td><td>11</td><td class="interp">The 2nd house from the 12th (loss & liberation) is house 1: the resources/support of loss & liberation.</td></tr><tr><td>3rd</td><td>2</td><td>Vir</td><td>&mdash;</td><td>Me</td><td>12</td><td class="interp">The 3rd house from the 12th (loss & liberation) is house 2: the effort behind loss & liberation.</td></tr><tr><td>4th</td><td>3</td><td>Lib</td><td>Ma</td><td>Ve</td><td>12</td><td class="interp">The 4th house from the 12th (loss & liberation) is house 3: the comfort/foundation of loss & liberation.</td></tr><tr><td>5th</td><td>4</td><td>Sco</td><td>Ke</td><td>Ma</td><td>3</td><td class="interp">The 5th house from the 12th (loss & liberation) is house 4: the creative fruits of loss & liberation.</td></tr><tr class="marquee"><td>6th</td><td>5</td><td>Sgr</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 6th house from the 12th (loss & liberation) is house 5: obstacles/debts to loss & liberation.</td></tr><tr><td>7th</td><td>6</td><td>Cap</td><td>Mo</td><td>Sa</td><td>9</td><td class="interp">The 7th house from the 12th (loss & liberation) is house 6: the counterpart/opposition to loss & liberation.</td></tr><tr><td>8th</td><td>7</td><td>Aqu</td><td>&mdash;</td><td>Sa</td><td>9</td><td class="interp">The 8th house from the 12th (loss & liberation) is house 7: the transformation/crisis within loss & liberation.</td></tr><tr><td>9th</td><td>8</td><td>Pis</td><td>&mdash;</td><td>Ju</td><td>9</td><td class="interp">The 9th house from the 12th (loss & liberation) is house 8: the fortune/expansion of loss & liberation.</td></tr><tr><td>10th</td><td>9</td><td>Ari</td><td>Ju, Sa</td><td>Ma</td><td>3</td><td class="interp">The 10th house from the 12th (loss & liberation) is house 9: the culmination/action of loss & liberation.</td></tr><tr class="marquee"><td>11th</td><td>10</td><td>Tau</td><td>Ra</td><td>Ve</td><td>12</td><td class="interp">The 11th house from the 12th (loss & liberation) is house 10: the gains from loss & liberation.</td></tr><tr class="marquee"><td>12th</td><td>11</td><td>Gem</td><td>Su</td><td>Me</td><td>12</td><td class="interp">The 12th house from the 12th (loss & liberation) is house 11: the loss/expenditure of loss & liberation.<span class="marquee-note">12th-from-12th — loss of loss (recovery/hidden gain).</span></td></tr></table></div></div>
+</div>
+<script>
+function showTab(n) {
+  document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    btn.classList.toggle('active', btn.dataset.house === String(n));
+  });
+  document.querySelectorAll('.tab-panel').forEach(function (panel) {
+    panel.classList.toggle('active', panel.dataset.house === String(n));
+  });
+}
+</script>
+</body>
+</html>
